@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyWings - Flight Booking</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(0, 51, 102, 0.9);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #FF9900;
+        }
+
+        .booking-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .booking-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            color: #333;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .booking-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .booking-header h1 {
+            color: #0066CC;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #0066CC;
+        }
+
+        .form-control {
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #0066CC;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FF9900, #FF6600);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            grid-column: 1 / -1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 102, 0, 0.3);
+        }
+
+        .deals-section {
+            margin-top: 3rem;
+        }
+
+        .deals-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .deals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .deal-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            color: #333;
+            transition: transform 0.3s;
+        }
+
+        .deal-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .deal-header {
+            background: #0066CC;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .deal-body {
+            padding: 1.5rem;
+        }
+
+        .deal-price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #FF6600;
+            margin: 1rem 0;
+        }
+
+        .deal-features {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .deal-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .book-now-btn {
+            background: #00994C;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            width: 100%;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .book-now-btn:hover {
+            background: #007A3D;
+        }
+
+        .flight-animation {
+            position: absolute;
+            top: 50%;
+            right: 10%;
+            font-size: 3rem;
+            animation: fly 20s linear infinite;
+        }
+
+        @keyframes fly {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(-100vw) translateY(-100vh); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-plane"></i>
+            <span>SkyWings</span>
+        </div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Flights</a>
+            <a href="#">Hotels</a>
+            <a href="#">My Bookings</a>
+            <a href="#">Support</a>
+            <a href="#" class="btn-primary" style="padding: 10px 20px;">Sign In</a>
+        </div>
+    </nav>
+
+    <!-- Flight Animation -->
+    <div class="flight-animation">
+        <i class="fas fa-plane"></i>
+    </div>
+
+    <!-- Booking Form -->
+    <div class="booking-container">
+        <div class="booking-card">
+            <div class="booking-header">
+                <h1>Find Your Perfect Flight</h1>
+                <p>Search and book flights to destinations worldwide</p>
+            </div>
+            
+            <form class="booking-form">
+                <div class="form-group">
+                    <label for="trip-type"><i class="fas fa-route"></i> Trip Type</label>
+                    <select id="trip-type" class="form-control">
+                        <option>Round Trip</option>
+                        <option>One Way</option>
+                        <option>Multi-City</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="from"><i class="fas fa-plane-departure"></i> From</label>
+                    <input type="text" id="from" class="form-control" placeholder="City or Airport">
+                </div>
+
+                <div class="form-group">
+                    <label for="to"><i class="fas fa-plane-arrival"></i> To</label>
+                    <input type="text" id="to" class="form-control" placeholder="City or Airport">
+                </div>
+
+                <div class="form-group">
+                    <label for="departure"><i class="fas fa-calendar-alt"></i> Departure</label>
+                    <input type="date" id="departure" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label for="return"><i class="fas fa-calendar-alt"></i> Return</label>
+                    <input type="date" id="return" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-users"></i> Travelers</label>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <button type="button" class="btn-counter">-</button>
+                        <span class="traveler-count">1</span>
+                        <button type="button" class="btn-counter">+</button>
+                        <select class="form-control" style="margin-left: auto; width: auto;">
+                            <option>Economy</option>
+                            <option>Business</option>
+                            <option>First</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-search"></i> SEARCH FLIGHTS
+                </button>
+            </form>
+        </div>
+
+        <!-- Deals Section -->
+        <div class="deals-section">
+            <h2>🔥 Exclusive Flight Deals</h2>
+            <div class="deals-grid">
+                <!-- Deal 1 -->
+                <div class="deal-card">
+                    <div class="deal-header">
+                        <h3>New York → Paris</h3>
+                        <p>Limited Time Offer</p>
+                    </div>
+                    <div class="deal-body">
+                        <div class="deal-price">$499</div>
+                        <ul class="deal-features">
+                            <li><i class="fas fa-check"></i> Emirates Airlines</li>
+                            <li><i class="fas fa-check"></i> Free Meals & WiFi</li>
+                            <li><i class="fas fa-check"></i> 30kg Baggage Allowance</li>
+                            <li><i class="fas fa-check"></i> Direct Flight</li>
+                        </ul>
+                        <button class="book-now-btn">BOOK NOW</button>
+                    </div>
+                </div>
+
+                <!-- Deal 2 -->
+                <div class="deal-card">
+                    <div class="deal-header">
+                        <h3>London → Tokyo</h3>
+                        <p>Hot Deal</p>
+                    </div>
+                    <div class="deal-body">
+                        <div class="deal-price">$899</div>
+                        <ul class="deal-features">
+                            <li><i class="fas fa-check"></i> British Airways</li>
+                            <li><i class="fas fa-check"></i> Premium Economy</li>
+                            <li><i class="fas fa-check"></i> In-flight Entertainment</li>
+                            <li><i class="fas fa-check"></i> 2 Stopovers</li>
+                        </ul>
+                        <button class="book-now-btn">BOOK NOW</button>
+                    </div>
+                </div>
+
+                <!-- Deal 3 -->
+                <div class="deal-card">
+                    <div class="deal-header">
+                        <h3>Dubai → Singapore</h3>
+                        <p>Special Offer</p>
+                    </div>
+                    <div class="deal-body">
+                        <div class="deal-price">$349</div>
+                        <ul class="deal-features">
+                            <li><i class="fas fa-check"></i> Singapore Airlines</li>
+                            <li><i class="fas fa-check"></i> Business Class Upgrade</li>
+                            <li><i class="fas fa-check"></i> Lounge Access</li>
+                            <li><i class="fas fa-check"></i> Direct Flight</li>
+                        </ul>
+                        <button class="book-now-btn">BOOK NOW</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Interactive functionality
+        document.querySelectorAll('.btn-counter').forEach(button => {
+            button.addEventListener('click', function() {
+                const countElement = this.parentElement.querySelector('.traveler-count');
+                let count = parseInt(countElement.textContent);
+                
+                if (this.textContent === '+') {
+                    count++;
+                } else if (this.textContent === '-' && count > 1) {
+                    count--;
+                }
+                
+                countElement.textContent = count;
+            });
+        });
+
+        // Form submission
+        document.querySelector('.booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Searching for flights... This would connect to Java backend in production.');
+        });
+
+        // Deal booking
+        document.querySelectorAll('.book-now-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const dealTitle = this.closest('.deal-card').querySelector('h3').textContent;
+                alert(`Booking ${dealTitle} - Would connect to Java backend`);
+            });
+        });
+    </script>
+</body>
+</html>
