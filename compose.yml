@@ -1,0 +1,8 @@
+---
+services:
+  flight:
+    image: kalyanrunval/flightrepo:flight2
+    ports:
+      - "80:80"
+    deploy:
+      replicas: 4
